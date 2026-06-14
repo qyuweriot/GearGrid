@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfb3b15229e744a18c13ec3eb56e900, type: 3}
+  m_Name: StageDB6
+  m_EditorClassIdentifier: 
+  chapterName: QUAD
+  unlockRequirement: 0
+  stages:
+  - {fileID: 11400000, guid: 87d5d05510a9f4937a09d43c116dedc5, type: 2}
+  - {fileID: 11400000, guid: 424ec3f8aae1e49b3b525402a456fbeb, type: 2}
+  - {fileID: 11400000, guid: 7ea0e6da5ba6d4158a8667954a5163b9, type: 2}
+  - {fileID: 11400000, guid: 686b1c215ef0447b7a33608f9201986b, type: 2}
+  - {fileID: 11400000, guid: f661b043ae1c341a485c4ea7af9f6048, type: 2}
+  - {fileID: 11400000, guid: 2dca534704ec0453480606db3383350d, type: 2}
+  - {fileID: 11400000, guid: 690e94c2c5ae5498491b98112f975461, type: 2}
+  - {fileID: 11400000, guid: 4afc3ee8bca3c4078b76be6c9541aa88, type: 2}
+  - {fileID: 11400000, guid: b187c9eeec3f04257a573b4c4216f710, type: 2}
+  - {fileID: 11400000, guid: 9ba672e4b46384faea7b399fc2ff0b1d, type: 2}
+  - {fileID: 11400000, guid: b1b202801b3a24db89151f47d1395b84, type: 2}
+  - {fileID: 11400000, guid: 8102cf95052b446118e20411b8b3bfcd, type: 2}
+  - {fileID: 11400000, guid: 4e0b98b02058a4973bd394fb8cd660bf, type: 2}
+  - {fileID: 11400000, guid: 007604364ae334244a20094828bd900d, type: 2}
+  - {fileID: 11400000, guid: 30194157120c54c2db10fc5efb39a042, type: 2}
+  - {fileID: 11400000, guid: 48de0f5fb8b504d12ac7f211e0e8bf8b, type: 2}
+  - {fileID: 11400000, guid: fea7074dd84cf4a9cac8aacdc6c1705a, type: 2}
+  - {fileID: 11400000, guid: c40ac13538170451da9b402a5bfbe358, type: 2}
+  - {fileID: 11400000, guid: e04a0a4f50ef14c5bba37c9bebd7a7ad, type: 2}

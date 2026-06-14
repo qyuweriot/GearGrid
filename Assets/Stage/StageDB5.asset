@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfb3b15229e744a18c13ec3eb56e900, type: 3}
+  m_Name: StageDB5
+  m_EditorClassIdentifier: 
+  chapterName: TRIAD
+  unlockRequirement: 0
+  stages:
+  - {fileID: 11400000, guid: e3ef1a5a9ce184ab5a929d37feca312f, type: 2}
+  - {fileID: 11400000, guid: e9d50680332af4e69b5e9453d336a854, type: 2}
+  - {fileID: 11400000, guid: f23924d69a93b4f3fac484c744022ad5, type: 2}
+  - {fileID: 11400000, guid: 409e4b7f28d974722a51da2b16d94fa7, type: 2}
+  - {fileID: 11400000, guid: 41209d11fa1e74be581c400a09234f4d, type: 2}
+  - {fileID: 11400000, guid: 6cc071d3092d44fc28ab2520de401755, type: 2}
+  - {fileID: 11400000, guid: 544b03f3c40f848b28ffc08d600c6b04, type: 2}
+  - {fileID: 11400000, guid: 6efc7bbf729444cc6afbc3cf2aaab068, type: 2}
+  - {fileID: 11400000, guid: 07e32a22a9f274c3190ac32d53a9017a, type: 2}
+  - {fileID: 11400000, guid: 8c7b2710476dd4173954848849612489, type: 2}
+  - {fileID: 11400000, guid: 6fa3e0953f9514665b4d54daad343fe9, type: 2}

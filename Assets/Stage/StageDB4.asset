@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfb3b15229e744a18c13ec3eb56e900, type: 3}
+  m_Name: StageDB4
+  m_EditorClassIdentifier: 
+  chapterName: FROST
+  unlockRequirement: 0
+  stages:
+  - {fileID: 11400000, guid: af59ffb99b7774bb98653e6b24656baf, type: 2}
+  - {fileID: 11400000, guid: e816ea4f40a634e32920864f58bdd76a, type: 2}
+  - {fileID: 11400000, guid: d7e6214be065a42ab958884840adbc2b, type: 2}
+  - {fileID: 11400000, guid: e239da13994e44b3eb36e304f6cf7b4d, type: 2}
+  - {fileID: 11400000, guid: 7894a1ef838aa47c1b8351b82af73027, type: 2}
+  - {fileID: 11400000, guid: 299a2a4dd05934092967b6bd1f17dd85, type: 2}
+  - {fileID: 11400000, guid: c297a3057c0b24871a4286e24708e6f6, type: 2}
+  - {fileID: 11400000, guid: 4f4798ff1663e4b1d970f265df57d58e, type: 2}
+  - {fileID: 11400000, guid: 0cad587d460cb448890e38a419e03ef7, type: 2}
+  - {fileID: 11400000, guid: ce43d5c53e3a54fc69e7298895f2e516, type: 2}

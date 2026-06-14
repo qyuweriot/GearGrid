@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfb3b15229e744a18c13ec3eb56e900, type: 3}
+  m_Name: StageDB0
+  m_EditorClassIdentifier: 
+  chapterName: START
+  unlockRequirement: 0
+  stages:
+  - {fileID: 11400000, guid: ba42926a5021a469a9fed6bb84b153ab, type: 2}
+  - {fileID: 11400000, guid: 962127f34a6bf45f3b6f16427c926e43, type: 2}
+  - {fileID: 11400000, guid: 52868b0ad553c4d23b4f9fb39b2d93c0, type: 2}
+  - {fileID: 11400000, guid: 7d3bb5f5677d84ac0bef4f1528439306, type: 2}
+  - {fileID: 11400000, guid: fd24d973c644a40b8b1085691e448a1a, type: 2}
+  - {fileID: 11400000, guid: b84bc8810604d4669b4ba2d891eb7b0f, type: 2}
+  - {fileID: 11400000, guid: 6cc7856731ccf44edb989d3e6482bd31, type: 2}
+  - {fileID: 11400000, guid: 26fcaa3439d044645966bbf5c6c22f71, type: 2}
+  - {fileID: 11400000, guid: 08c96b67bacee486cb7cbd94f5844b20, type: 2}
+  - {fileID: 11400000, guid: 7b420052b7eba4df78cce62c4838a82b, type: 2}
