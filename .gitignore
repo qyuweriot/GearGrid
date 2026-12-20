@@ -24,6 +24,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.sln
+*.slnx
 *.csproj
 *.suo
 *.user

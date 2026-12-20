@@ -224,15 +224,20 @@ public static class StageManager
         return shiftedArray;
     }
 
-    public static void ApplyTransform(Transform t, int y, int x, float scale = 1f)
+    public static Vector3 CellToWorld(int y, int x)
     {
         float cellSize = GetCellSize();
 
         float posX = x * cellSize - (stageData.width * cellSize) / 2f + cellSize / 2f;
         float posY = -y * cellSize + (stageData.height * cellSize) / 2f - cellSize / 2f;
 
-        t.position = new Vector3(posX, posY, 0);
-        t.localScale = Vector3.one * cellSize * scale;
+        return new Vector3(posX, posY, 0);
+    }
+
+    public static void ApplyTransform(Transform t, int y, int x, float scale = 1f)
+    {
+        t.position = CellToWorld(y, x);
+        t.localScale = Vector3.one * GetCellSize() * scale;
     }
 
     public static float GetCellSize()

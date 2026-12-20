@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Threading.Tasks;
 
 public class MazeController : MonoBehaviour
 {
@@ -14,6 +13,13 @@ public class MazeController : MonoBehaviour
     public int chapterIndex;
     public int stageIndex;
     public bool IsGoal => gameplay.IsGoal;
+    public bool CanGoNext => gameplay.IsGoal && !gameplay.IsMoving;
+
+    public GameplayController Gameplay => gameplay;
+    public StageData CurrentStage { get; private set; }
+    public HintController Hint { get; private set; }
+    public SettingsMenu Menu { get; private set; }
+    public ControlsGuide Guide { get; private set; }
 
     private GameplayController gameplay;
 
@@ -23,6 +29,17 @@ public class MazeController : MonoBehaviour
     {
         mazeController = this;
         gameplay = new GameplayController(moveController, clearMenuController, playerController, kaitenController);
+        gameplay.VisualsCancelled += wallController.CancelIntro;
+        // Unity の「無い部品」は ?? では null と見なされないので、== null で確かめる
+        Hint = GetComponent<HintController>();
+        if (Hint == null) Hint = gameObject.AddComponent<HintController>();
+        Hint.Initialize(this);
+        Menu = GetComponent<SettingsMenu>();
+        if (Menu == null) Menu = gameObject.AddComponent<SettingsMenu>();
+        Menu.Initialize(this);
+        Guide = GetComponent<ControlsGuide>();
+        if (Guide == null) Guide = gameObject.AddComponent<ControlsGuide>();
+        Guide.Initialize(this);
     }
 
     void Start()
@@ -38,7 +55,10 @@ public class MazeController : MonoBehaviour
         clearMenuController.SetActive(false);
         LoadStage(chapter, stage);
         wallController.GenerateWall();
-        gameplay.Init(chapterIndex, stageIndex);
+        gameplay.Init(chapterIndex, stageIndex, chaptersDatabase.GetChapter(chapterIndex).StageCount());
+        wallController.PlayIntro();
+        kaitenController.PlayIntro(GameConfig.StageIntroDuration, true);
+        playerController.PlayIntro(GameConfig.StageIntroDuration);
     }
 
     public void LoadStage(int chapter, int stage)
@@ -52,6 +72,7 @@ public class MazeController : MonoBehaviour
             return;
         }
 
+        CurrentStage = stageData;
         StageManager.SetStage(stageData);
 
         chapterIndex = chapter;
@@ -60,21 +81,25 @@ public class MazeController : MonoBehaviour
         Debug.Log($"Load Chapter {chapter} Stage {stage}");
     }
 
-    public async Task TryMove(Direction dir) => await gameplay.TryMove(dir);
-    public Task Undo()                        => gameplay.Undo();
-    public Task Restart()                     => gameplay.Restart();
+    public void Move(Direction dir) => gameplay.Move(dir);
+    public void Undo() => gameplay.Undo();
+    public void Undo(bool flash) => gameplay.Undo(flash);
+    public void Restart() => gameplay.Restart();
 
-    public Task Exit()
+    public void Exit()
     {
+        gameplay.Cancel();
         SceneManager.LoadScene("StageSelectScene");
-        return Task.CompletedTask;
     }
 
-    public async Task NextStage()
+    private void OnDestroy() => gameplay?.Cancel();
+
+    public void NextStage()
     {
+        SoundManager.Instance.Play(GameSound.UiDecide);
         if (stageIndex + 1 >= chaptersDatabase.GetChapter(chapterIndex).StageCount())
         {
-            await Exit();
+            Exit();
             return;
         }
 

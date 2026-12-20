@@ -2,6 +2,30 @@ using System.Collections.Generic;
 
 public class MoveExecutor
 {
+    private readonly MazeLogicManager logicManager = new MazeLogicManager();
+
+    // 氷上の連続移動も含めて、入力一回分の論理状態を進める
+    public MoveSimulation Simulate(StateOriginator state, Direction dir)
+    {
+        var simulation = new MoveSimulation();
+        while (true)
+        {
+            if (!logicManager.CanMove(state, dir))
+            {
+                simulation.Rebound = ComputeRebound(state, dir);
+                break;
+            }
+            bool fromIce = StageManager.IsIce(state.py, state.px);
+            MoveResult step = Execute(state, dir);
+            step.fromIce = fromIce;
+            step.toX = state.px;
+            step.toY = state.py;
+            simulation.Steps.Add(step);
+            if (!StageManager.IsIce(state.py, state.px)) break;
+        }
+        return simulation;
+    }
+
     // state を更新し、アニメーションに必要な情報を MoveResult として返す
     public MoveResult Execute(StateOriginator state, Direction dir)
     {

@@ -25,40 +25,12 @@ public class KaitenWall : MonoBehaviour
         supporterObject.transform.rotation = Quaternion.Euler(0, 0, 45 * (int)dir);
     }
 
-    // // 移動する
-    // public void Move(float torque)
-    // {
-    //     if(torque == 0) return;
-
-    //     int movex = 0;
-    //     int movey = 0;
-
-    //     if (torque > 0)
-    //     {
-    //         // 左回転
-    //         movex = def.dx(((int)dir + 1) % 8) - def.dx(dir);
-    //         movey = def.dy(((int)dir + 1) % 8) - def.dy(dir);
-    //         dir = (Direction)(((int)dir + 1) % 8);
-    //     }
-    //     else if (torque < 0)
-    //     {
-    //         // 右回転
-    //         movex = def.dx(((int)dir + 7) % 8) - def.dx(dir);
-    //         movey = def.dy(((int)dir + 7) % 8) - def.dy(dir);
-    //         dir = (Direction)(((int)dir + 7) % 8);
-    //     }
-
-    //     Vector3 targetPosition = StageManager.GridToWorld(movey * dis, movex * dis);
-    //     transform.Translate(targetPosition);
-    //     supporterObject.transform.rotation = Quaternion.Euler(0, 0, 45 * (int)dir);
-    // }
-
     public int GetIndex() { return index; }
     public int GetX() { return x; }
     public int GetY() { return y; }
 
     // 回転する
-    public void Rotate(bool isCW, MoveAnimator moveAnimator)
+    public void Rotate(bool isCW, MoveAnimator moveAnimator, float duration)
     {
         int newDir;
 
@@ -77,14 +49,13 @@ public class KaitenWall : MonoBehaviour
         int moveY = (def.dy(newDir) - def.dy(dir)) * dis;
 
         // 回転壁の移動
-        Vector3 targetPosition = StageManager.GridToWorld(moveY, moveX);
-        // transform.Translate(targetPosition);
-        moveAnimator.Join(transform.DOMove(targetPosition, GameConfig.MoveDuration).SetRelative().SetEase(Ease.OutBack));
+        Vector3 targetPosition = new Vector3(def.dx(newDir) * dis, def.dy(newDir) * dis, 0);
+        moveAnimator.Join(transform.DOLocalMove(targetPosition, duration).SetEase(Ease.OutBack));
         x += moveX;
         y -= moveY;
         // 支柱の回転
         // supporterObject.transform.rotation = Quaternion.Euler(0, 0, 45 * newDir);
-        moveAnimator.Join(supporterObject.transform.DORotate(new Vector3(0, 0, 45 * newDir), GameConfig.MoveDuration).SetEase(Ease.OutBack));
+        moveAnimator.Join(supporterObject.transform.DORotate(new Vector3(0, 0, 45 * newDir), duration).SetEase(Ease.OutBack));
 
         // 状態を更新
         dir = (Direction)newDir;

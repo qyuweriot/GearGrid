@@ -17,6 +17,14 @@ public static class SaveData
         return PlayerPrefs.GetInt(GetKey(chapterIndex, stageIndex), 0) == 1;
     }
 
+    public static int ClearedCount(int chapterIndex, int stageCount)
+    {
+        int count = 0;
+        for (int i = 0; i < stageCount; i++)
+            if (IsCleared(chapterIndex, i)) count++;
+        return count;
+    }
+
     public static void ClearAll()
     {
         PlayerPrefs.DeleteAll();

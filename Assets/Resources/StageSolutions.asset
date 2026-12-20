@@ -1,0 +1,411 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47446277edcbe4a77abf01b61e5e6a3c, type: 3}
+  m_Name: StageSolutions
+  m_EditorClassIdentifier: Assembly-CSharp::GearGrid.Solver.Unity.StageSolutionDatabase
+  entries:
+  - stage: {fileID: 11400000, guid: ba42926a5021a469a9fed6bb84b153ab, type: 2}
+    moves: RRDDR
+    minMoves: 5
+    expandedStates: 6
+  - stage: {fileID: 11400000, guid: 962127f34a6bf45f3b6f16427c926e43, type: 2}
+    moves: RRDLLURRDDR
+    minMoves: 11
+    expandedStates: 16
+  - stage: {fileID: 11400000, guid: 52868b0ad553c4d23b4f9fb39b2d93c0, type: 2}
+    moves: RDDLUURRRR
+    minMoves: 10
+    expandedStates: 17
+  - stage: {fileID: 11400000, guid: 7d3bb5f5677d84ac0bef4f1528439306, type: 2}
+    moves: DDRUULDDRRRUR
+    minMoves: 13
+    expandedStates: 33
+  - stage: {fileID: 11400000, guid: fd24d973c644a40b8b1085691e448a1a, type: 2}
+    moves: DDRRRUUR
+    minMoves: 8
+    expandedStates: 14
+  - stage: {fileID: 11400000, guid: b84bc8810604d4669b4ba2d891eb7b0f, type: 2}
+    moves: RRUURRRLLLDDRRD
+    minMoves: 15
+    expandedStates: 59
+  - stage: {fileID: 11400000, guid: 6cc7856731ccf44edb989d3e6482bd31, type: 2}
+    moves: RRDDLUDRUULDDRRD
+    minMoves: 16
+    expandedStates: 38
+  - stage: {fileID: 11400000, guid: 26fcaa3439d044645966bbf5c6c22f71, type: 2}
+    moves: RRDDLUURRRLLLDDRRD
+    minMoves: 18
+    expandedStates: 46
+  - stage: {fileID: 11400000, guid: 08c96b67bacee486cb7cbd94f5844b20, type: 2}
+    moves: DRRDLULDURRDDRR
+    minMoves: 15
+    expandedStates: 39
+  - stage: {fileID: 11400000, guid: 7b420052b7eba4df78cce62c4838a82b, type: 2}
+    moves: DDRDLUURDRRULLDDLUURDURRDDR
+    minMoves: 27
+    expandedStates: 61
+  - stage: {fileID: 11400000, guid: 8a84f0fe178e2417b9e0c86869167552, type: 2}
+    moves: RRDRULLLDDDRRRURR
+    minMoves: 17
+    expandedStates: 34
+  - stage: {fileID: 11400000, guid: 9ab4268c08ab542bea5c80c85dc14480, type: 2}
+    moves: DDDRRRULRDLLURRDDR
+    minMoves: 18
+    expandedStates: 72
+  - stage: {fileID: 11400000, guid: 62b285f9c0ef546209f944d29950c9b8, type: 2}
+    moves: DDRRRULLLDURRRDDDRR
+    minMoves: 19
+    expandedStates: 91
+  - stage: {fileID: 11400000, guid: 1c390c429f81b468db4853c63b4e17d3, type: 2}
+    moves: UURRRLLLDDRRUURRDLLUURRDDDRR
+    minMoves: 28
+    expandedStates: 73
+  - stage: {fileID: 11400000, guid: 4f2a9b60eebb54fe4a8ca7f720bcb4f4, type: 2}
+    moves: DDUURDRRDDRUULLLLDUURDRRRDDLLDD
+    minMoves: 31
+    expandedStates: 93
+  - stage: {fileID: 11400000, guid: 36810454606ff42289513cd3ac0baf71, type: 2}
+    moves: RRDDLDRRRULLUULLDDRRRRDLLURRDDR
+    minMoves: 31
+    expandedStates: 163
+  - stage: {fileID: 11400000, guid: f59a3144c2f5a47968824b5332e48037, type: 2}
+    moves: RRDDRRDLLULURDDRRULLUULDDRRRDLLURRDDR
+    minMoves: 37
+    expandedStates: 151
+  - stage: {fileID: 11400000, guid: 515a5ab37a06f45f886155434c832ac5, type: 2}
+    moves: DRDRRULLDDDRRLLUUURRDDRR
+    minMoves: 24
+    expandedStates: 104
+  - stage: {fileID: 11400000, guid: 9380afa48e6504016a668ff8244dbfb8, type: 2}
+    moves: DDRRULLDDDUUURRDDRRLLUULLDRRUURRDDRR
+    minMoves: 36
+    expandedStates: 175
+  - stage: {fileID: 11400000, guid: 0ddbd8a2437234449b49907af4379bcf, type: 2}
+    moves: UURRUULDDRRRULLDRDLLUURRDDDRR
+    minMoves: 29
+    expandedStates: 239
+  - stage: {fileID: 11400000, guid: 9fa10cd8e74004f75bcc67479de9a478, type: 2}
+    moves: DRRDDLUURDRRULLLDRDLUURDURRDDR
+    minMoves: 30
+    expandedStates: 121
+  - stage: {fileID: 11400000, guid: ec20c4b9a6f3343ff8ca6689024bd5cc, type: 2}
+    moves: DRRRDULDLUDRRDUUURRDDR
+    minMoves: 22
+    expandedStates: 180
+  - stage: {fileID: 11400000, guid: c722552ca9566494ca06ec2fc4c877be, type: 2}
+    moves: UURRUULDDRUDLDDUUURRDDR
+    minMoves: 23
+    expandedStates: 126
+  - stage: {fileID: 11400000, guid: db8eac82fc29440059a867f331ce610f, type: 2}
+    moves: UUURRDDLLUUDDRRURRDRRUUUUULLLDDRDDURRDDLLUURRDDDR
+    minMoves: 49
+    expandedStates: 154
+  - stage: {fileID: 11400000, guid: 28662e14e70ad455a8a8c4145ae6a55f, type: 2}
+    moves: RRDDDDLLLUURRRUULDDRDDLLLUURRRRRDLLUUULDDRRRDDR
+    minMoves: 47
+    expandedStates: 94
+  - stage: {fileID: 11400000, guid: f2536732eea4f49a68786958745494f6, type: 2}
+    moves: RRRDDD
+    minMoves: 6
+    expandedStates: 15
+  - stage: {fileID: 11400000, guid: 8ad2ad93904734550863769c6eeff9b0, type: 2}
+    moves: RRDLDLLRRRRD
+    minMoves: 12
+    expandedStates: 18
+  - stage: {fileID: 11400000, guid: 42a14adf7bb9945c2b3cd3f9d87448fe, type: 2}
+    moves: RRDLDRRD
+    minMoves: 8
+    expandedStates: 14
+  - stage: {fileID: 11400000, guid: ba904c9848aaf4b629a96554616f1e5c, type: 2}
+    moves: UURURRRDLDLLRRRRDD
+    minMoves: 18
+    expandedStates: 38
+  - stage: {fileID: 11400000, guid: cd1c0e2de0ee7429baee9b4112026a7c, type: 2}
+    moves: UUURURRRDLLDDDRRRR
+    minMoves: 18
+    expandedStates: 34
+  - stage: {fileID: 11400000, guid: a7f004f7f7d104e2aa0974fdb558af4f, type: 2}
+    moves: RDDLDRULDRURRUR
+    minMoves: 15
+    expandedStates: 37
+  - stage: {fileID: 11400000, guid: 28836b002f7714d6aaf66d26631209b2, type: 2}
+    moves: UURUUURRDRRDDLUUUDDDDDD
+    minMoves: 23
+    expandedStates: 59
+  - stage: {fileID: 11400000, guid: af59ffb99b7774bb98653e6b24656baf, type: 2}
+    moves: RRDLUR
+    minMoves: 6
+    expandedStates: 6
+  - stage: {fileID: 11400000, guid: e816ea4f40a634e32920864f58bdd76a, type: 2}
+    moves: DRRDDUUULDR
+    minMoves: 11
+    expandedStates: 19
+  - stage: {fileID: 11400000, guid: d7e6214be065a42ab958884840adbc2b, type: 2}
+    moves: RRDDLURDLUR
+    minMoves: 11
+    expandedStates: 17
+  - stage: {fileID: 11400000, guid: e239da13994e44b3eb36e304f6cf7b4d, type: 2}
+    moves: DDRRDLUUUDDDRUR
+    minMoves: 15
+    expandedStates: 50
+  - stage: {fileID: 11400000, guid: 7894a1ef838aa47c1b8351b82af73027, type: 2}
+    moves: RRDDLUURDDLUURRRLLLDDRRD
+    minMoves: 24
+    expandedStates: 88
+  - stage: {fileID: 11400000, guid: 299a2a4dd05934092967b6bd1f17dd85, type: 2}
+    moves: DDRRULLDDUURRDLDR
+    minMoves: 17
+    expandedStates: 60
+  - stage: {fileID: 11400000, guid: c297a3057c0b24871a4286e24708e6f6, type: 2}
+    moves: RRDLURRDRRULLDRRRUUR
+    minMoves: 20
+    expandedStates: 47
+  - stage: {fileID: 11400000, guid: 4f4798ff1663e4b1d970f265df57d58e, type: 2}
+    moves: DRURDLURDLDURDDR
+    minMoves: 16
+    expandedStates: 33
+  - stage: {fileID: 11400000, guid: 0cad587d460cb448890e38a419e03ef7, type: 2}
+    moves: URRURULDDLULURDDUULDRRDDDRR
+    minMoves: 27
+    expandedStates: 106
+  - stage: {fileID: 11400000, guid: ce43d5c53e3a54fc69e7298895f2e516, type: 2}
+    moves: UURULDRRDDLURUULLDRRUUR
+    minMoves: 23
+    expandedStates: 77
+  - stage: {fileID: 11400000, guid: e3ef1a5a9ce184ab5a929d37feca312f, type: 2}
+    moves: DRRDDLUURDRRULLDDLUURRRDDR
+    minMoves: 26
+    expandedStates: 41
+  - stage: {fileID: 11400000, guid: e9d50680332af4e69b5e9453d336a854, type: 2}
+    moves: RDDRULURRDDDR
+    minMoves: 13
+    expandedStates: 30
+  - stage: {fileID: 11400000, guid: f23924d69a93b4f3fac484c744022ad5, type: 2}
+    moves: RRLLDDDDRRURUDDRR
+    minMoves: 17
+    expandedStates: 49
+  - stage: {fileID: 11400000, guid: 409e4b7f28d974722a51da2b16d94fa7, type: 2}
+    moves: RDLLULDLURRRDRRRULDRRRUUR
+    minMoves: 25
+    expandedStates: 41
+  - stage: {fileID: 11400000, guid: 41209d11fa1e74be581c400a09234f4d, type: 2}
+    moves: URRUULDDRURRDLLUULDDRURRDDR
+    minMoves: 27
+    expandedStates: 60
+  - stage: {fileID: 11400000, guid: 6cc071d3092d44fc28ab2520de401755, type: 2}
+    moves: RRDDLUURDDLLDDRRRURULLUULRDDRDRDDR
+    minMoves: 34
+    expandedStates: 111
+  - stage: {fileID: 11400000, guid: 544b03f3c40f848b28ffc08d600c6b04, type: 2}
+    moves: DRRRDLULDDDRLUUURRDDR
+    minMoves: 21
+    expandedStates: 78
+  - stage: {fileID: 11400000, guid: 6efc7bbf729444cc6afbc3cf2aaab068, type: 2}
+    moves: RRDDRUUULLRRDDLUR
+    minMoves: 17
+    expandedStates: 62
+  - stage: {fileID: 11400000, guid: 07e32a22a9f274c3190ac32d53a9017a, type: 2}
+    moves: RURRDLLURRDLLDRUUULDDRRDLLDRUUUDDLUURDRRUUR
+    minMoves: 43
+    expandedStates: 226
+  - stage: {fileID: 11400000, guid: 8c7b2710476dd4173954848849612489, type: 2}
+    moves: DDRDLUURRRDLUULLDLLDRRUURRDDLURRRURRRDDRR
+    minMoves: 41
+    expandedStates: 139
+  - stage: {fileID: 11400000, guid: 6fa3e0953f9514665b4d54daad343fe9, type: 2}
+    moves: RRDDLDRUURDDRRULLDRUULDDRURRDLULUURDDLURRDDR
+    minMoves: 44
+    expandedStates: 159
+  - stage: {fileID: 11400000, guid: 87d5d05510a9f4937a09d43c116dedc5, type: 2}
+    moves: DDRRURRRDLLULLLDRRURRRDDR
+    minMoves: 25
+    expandedStates: 40
+  - stage: {fileID: 11400000, guid: 424ec3f8aae1e49b3b525402a456fbeb, type: 2}
+    moves: DDDDDRRRUUULULLDRRRRUULLDDRRRDLLURRDDR
+    minMoves: 38
+    expandedStates: 97
+  - stage: {fileID: 11400000, guid: 7ea0e6da5ba6d4158a8667954a5163b9, type: 2}
+    moves: DDRRRDDLUURRURUUDDLDLLUUURRRDDDDR
+    minMoves: 33
+    expandedStates: 605
+  - stage: {fileID: 11400000, guid: 686b1c215ef0447b7a33608f9201986b, type: 2}
+    moves: URRRURRDLLLLDDRRUUUULRDDLLDDRRRD
+    minMoves: 32
+    expandedStates: 91
+  - stage: {fileID: 11400000, guid: f661b043ae1c341a485c4ea7af9f6048, type: 2}
+    moves: DRDRDDLLUUUDDDRRUUURUULLLDDRDDLLUUUDDDRRUUURRDLLURRDDR
+    minMoves: 54
+    expandedStates: 153
+  - stage: {fileID: 11400000, guid: 2dca534704ec0453480606db3383350d, type: 2}
+    moves: RRDDLDLLURRRUULDDDLLURRRRRDDDLLLUULLURRRUULDDDDDRRRUUUUR
+    minMoves: 56
+    expandedStates: 120
+  - stage: {fileID: 11400000, guid: 690e94c2c5ae5498491b98112f975461, type: 2}
+    moves: RRDDDDRRUULLDDDLUUURRRDDLLUUUULDDDRDRRUUUR
+    minMoves: 42
+    expandedStates: 151
+  - stage: {fileID: 11400000, guid: 4afc3ee8bca3c4078b76be6c9541aa88, type: 2}
+    moves: DDRRULLLRRRDLLURRUDRUULDDLLDRRUUR
+    minMoves: 33
+    expandedStates: 264
+  - stage: {fileID: 11400000, guid: b187c9eeec3f04257a573b4c4216f710, type: 2}
+    moves: DDRRURUULDDDLLURRRUULDDDRRRUULLDLDLLURRRURRDDDR
+    minMoves: 47
+    expandedStates: 151
+  - stage: {fileID: 11400000, guid: 9ba672e4b46384faea7b399fc2ff0b1d, type: 2}
+    moves: RRDRDURRDDLLULURDDDRRURRRUUUR
+    minMoves: 29
+    expandedStates: 60
+  - stage: {fileID: 11400000, guid: b1b202801b3a24db89151f47d1395b84, type: 2}
+    moves: UURRUULDDRUUDDLURDRDRRUUULLLLDDRUUDDLURDRDRRURRDLLUUULLLLDDRRDRRURRDDR
+    minMoves: 70
+    expandedStates: 953
+  - stage: {fileID: 11400000, guid: 8102cf95052b446118e20411b8b3bfcd, type: 2}
+    moves: RRDRRRRDDDLLULLUUULDDRDDDLLRRRRUULLUURDDLLUUURDRRRRDDDDR
+    minMoves: 56
+    expandedStates: 370
+  - stage: {fileID: 11400000, guid: 4e0b98b02058a4973bd394fb8cd660bf, type: 2}
+    moves: DDDDRRULLRRDLURURUULLLDDDDRRUURRDRDLLLLLUUUURRRLLLDDDDRRUURRDRDDR
+    minMoves: 65
+    expandedStates: 813
+  - stage: {fileID: 11400000, guid: 007604364ae334244a20094828bd900d, type: 2}
+    moves: RRDDLUUDRULDRULLDRRUDRULRRDLLLURUULDRRUUR
+    minMoves: 41
+    expandedStates: 190
+  - stage: {fileID: 11400000, guid: 30194157120c54c2db10fc5efb39a042, type: 2}
+    moves: RRRDDDLLLRRRUULLURRDDDLLLRRRUURRDLLURUULLDRRRDDR
+    minMoves: 48
+    expandedStates: 110
+  - stage: {fileID: 11400000, guid: 48de0f5fb8b504d12ac7f211e0e8bf8b, type: 2}
+    moves: UUUURRRDLULDLRRRURDDDRRULLDDLLLUUUURRDLULDLRRRURDDDDLLLUUUURRRRRDDDLLURRDDR
+    minMoves: 75
+    expandedStates: 713
+  - stage: {fileID: 11400000, guid: fea7074dd84cf4a9cac8aacdc6c1705a, type: 2}
+    moves: UUUURRURDLLLUURRDDLLRRRRULLDLLRRURRDDDLDLLLUUUUURRDDLLRRRRULLDLLRRURRDDDLDDRR
+    minMoves: 77
+    expandedStates: 227
+  - stage: {fileID: 11400000, guid: c40ac13538170451da9b402a5bfbe358, type: 2}
+    moves: DDDDRDRRULDDLULUURRDLUULDRRDLDDDLLUULLDDDRDRRULDDLULUURRDLUULDRUDLURDRULLDDDRDURDDRRUUURUUR
+    minMoves: 91
+    expandedStates: 1829
+  - stage: {fileID: 11400000, guid: e04a0a4f50ef14c5bba37c9bebd7a7ad, type: 2}
+    moves: RRRDLDLURRDRRULLLDRUURRDLDRULDRURRULDLULDLURRRULDDRUURDLDDRRD
+    minMoves: 61
+    expandedStates: 242
+  - stage: {fileID: 11400000, guid: a799fac76ff02495183012b7ec17465a, type: 2}
+    moves: RDLURDLURDLURDLURDLURDLURDLURDLURDLURDLURDLURDLURDLURDLURDLUR
+    minMoves: 61
+    expandedStates: 78
+  - stage: {fileID: 11400000, guid: 36eef47b5cb0d445f9b6b309d00f937b, type: 2}
+    moves: RRDDLDRUURDDRULDRUULDDRURDLDRUURDDLURDRULDRULDRURDLURDRULDRULDRURDLURDRULDRULDRURDLURDDR
+    minMoves: 88
+    expandedStates: 399
+  - stage: {fileID: 11400000, guid: aa288e71c3da84badbadef24aaf4a87e, type: 2}
+    moves: RRDDLDRUURDDRULDRUULDDRURULDLDRUURDDRULRULDLURDRULULDLURRDRULLULDLURRRDRULLLULDLURRRRDDR
+    minMoves: 88
+    expandedStates: 844
+  - stage: {fileID: 11400000, guid: 0b48c9c695fe14c51879930733c0cc59, type: 2}
+    moves: DRRDDLUURDRRULLDDLUURRRDRRRULLLLLDDLUURRRRRRDDR
+    minMoves: 47
+    expandedStates: 116
+  - stage: {fileID: 11400000, guid: 4c8b19854f86f4b86ae9a5a0e2f9bb27, type: 2}
+    moves: RRDDLUURDDLLLDRRUUURRRLLLDDRRDDDLLUUURRDRRUUULLLDDLUURDDLLLDRRUUURRRLLLDDRRDDDLLUUUUURRRRDDDDRR
+    minMoves: 95
+    expandedStates: 645
+  - stage: {fileID: 11400000, guid: f7d06e6a386c14bc39ca28bc1d91ac72, type: 2}
+    moves: RRDDDDDRRUULLUURDDLLUUURRRRDDRULULLDRRRDDDLLULLULLDRRUUULDDRURDDLLUUURRRRDDRDDDRR
+    minMoves: 81
+    expandedStates: 1641
+  - stage: {fileID: 11400000, guid: c618647830b6644d4a751b39ac9cbff5, type: 2}
+    moves: RRURRUUURRDDDLLUUULLLDDDDRUULUURRRDDDRRUUULLDDDLLDLUUUURRRRRDDDDR
+    minMoves: 65
+    expandedStates: 235
+  - stage: {fileID: 11400000, guid: bc16e9f516ed6431ba221789d6daa78d, type: 2}
+    moves: DDRRUDLLUUURRDDRRUURUUDDLDDLLUULLDDDRRUUURRRRDDDDLLURRDDR
+    minMoves: 57
+    expandedStates: 248
+  - stage: {fileID: 11400000, guid: 6fd27f29cdbf24df79039f8d1e5d54e3, type: 2}
+    moves: DDRRRDDLUUUULLDDRRRRRULLDDDLUUURRRDRDDLLURRUUUULLLDDRRRDDLUUUULLDDRRRRRULLDDDLUUURRRDRRRULLDDDLLURRUUUULLLDDRRRDDLUURRRURRRDDR
+    minMoves: 126
+    expandedStates: 824
+  - stage: {fileID: 11400000, guid: e8a236a2dc7924d60a0c17bceff1b55f, type: 2}
+    moves: UUUURURDRDLUULDRRRDDLRUULLLURDRRUULLLLRRDRULDRDRDDLLLUUURRRULDDDRUULDDRRD
+    minMoves: 73
+    expandedStates: 399
+  - stage: {fileID: 11400000, guid: f6cd07a0b99884392a5b8d7ef5016037, type: 2}
+    moves: RRRDRRULLDDLLUURRDDLLLDDDUUURRRUURRDRRRRDDDUUULLLLLLULLDDRDDRRRUDLUURUULDRUDLUURRDLLURRDDRRRUUUR
+    minMoves: 96
+    expandedStates: 1834
+  - stage: {fileID: 11400000, guid: 7fcc9ca2ca2844f41bfc1151806312b4, type: 2}
+    moves: DDDDDRRDURDDLUURRULLDDLUURRUUUULLLLLDDDDRRDURDDLUULLUUUURRRRRDDDDDR
+    minMoves: 67
+    expandedStates: 568
+  - stage: {fileID: 11400000, guid: 9a974802844634dcdbfadf96ae54c700, type: 2}
+    moves: DDDRRUULLDDUURRDRRUDLLULLDDDRRUUUURRDDLLUURRDDDRRUURURRLLDLDDLLDDRDRRRULLLLUUURRDDRRLLUULLUDDDDRDRRRRRRUUUULUULLLDLDDDDDRRUULDDRRRRRD
+    minMoves: 133
+    expandedStates: 12780
+  - stage: {fileID: 11400000, guid: c793a3ac3107345d589b698a94f2e31b, type: 2}
+    moves: UURRDLLUUUURRUDRDRRURUULDDDLLULUDRRRRUULDDDDDRUULLLURRDDDRRDRDDUUULLLUUULLDRRUUURDDLLLLLRRDDLDDDDRRRRRRUUUUR
+    minMoves: 108
+    expandedStates: 3401
+  - stage: {fileID: 11400000, guid: 8ef43cd902e1d47ffa42026b9c82112b, type: 2}
+    moves: RRRRRDDRRLDLDDLLLDRULUDDLURDDUURDDUULULRUUURDDLLLDRRDUUUURRRRDDRDLDDDRUUULLLLDDDLRDRDLULDRRUUR
+    minMoves: 94
+    expandedStates: 3510
+  - stage: {fileID: 11400000, guid: aa103587fb07546b5b688ee8636a3cac, type: 2}
+    moves: RRDDLDDDRRRRUDLLLLUUUUURRRRRRRDDLUULLLLLLDDDDDRRRRUDLLLLUUUUURRRRRRRDDLLDLLLULLDDDRRRRUDLLLLUUURRDRRDDLUURDDRRLLLLLLLDDRRRRDRUUULUURDDRRLLLLLLLDDRRRRDRRRRUUUURUULLUURDLDLDLLLULLDDDRRRRUDLLLLUUURRDRRDDLUURDDRRLLLLLLLDDRRRRDRUUULUURDDRRLLLLLLLDDRRRRDRRRRRD
+    minMoves: 254
+    expandedStates: 5257
+  - stage: {fileID: 11400000, guid: 4290ac405813644deb50b9e6ed92e013, type: 2}
+    moves: DDRRDLDDLLURRUULDDLLURDRDUURRRDDLLLUUURUULDDDDRRRUUURUULLLUDRDRRURRUULDDRDDLDDDLLLUUUURURRRRDLLUUULDDRRRDDDLLRRUUULLLUURDDLLDDDLLURRRDRRUR
+    minMoves: 138
+    expandedStates: 10192
+  - stage: {fileID: 11400000, guid: cd3cbdb4ffd4d4bc0926867c28d0ab51, type: 2}
+    moves: UURRDDRULDLLUURRDDLDRULDLLUUDDRUURRULDLURRULDDRD
+    minMoves: 48
+    expandedStates: 174
+  - stage: {fileID: 11400000, guid: f397bc54b5b9c41a3b7371d70eedcffc, type: 2}
+    moves: RRUUULLLDDRDDLLURDRRUUULLLDDRDDLLURDRRUUULLLDDRLUURRDDLDD
+    minMoves: 57
+    expandedStates: 189
+  - stage: {fileID: 11400000, guid: 08d72110b29d54474927a810f97d4e4e, type: 2}
+    moves: UURRRRDDDLLLUURRRRDDDUUULLLLDDRRRUDLLLUURRDRDRDLLDDRRRUUUDDDLLLUURRRRDDDUUULLLLDDRRRUDLLLUURRDRDDLD
+    minMoves: 99
+    expandedStates: 189
+  - stage: {fileID: 11400000, guid: fb5119fa59bda4b74bae0ec748b1ff9b, type: 2}
+    moves: UUUUURRRRDDRRDDLRUULLLUURDDLLDDLLUUUURRRRDDLUURDDLLDDDDRRUURRUULLUULDDRRRDDLLDDLLUUURUUURDDLLDDDDRRUURRUULLLLDDLLUUUURRRRDDRRDDLLDDLLLD
+    minMoves: 135
+    expandedStates: 836
+  - stage: {fileID: 11400000, guid: a6093aee77e6d4af1aaf778575007c40, type: 2}
+    moves: URUURRDDLLUULDRRDDLLUUURDDLURDDRRUULURULDDRRUULRDDLLUULDRRDDLLUUURDDLURDDRRUULURULDDRRUULRDDLLUULDRRDDLLUUURDDLURDDRRUULURULDULDRDLDRUURRRR
+    minMoves: 139
+    expandedStates: 376
+  - stage: {fileID: 11400000, guid: 427ba909575694e4597d1fa7c391d3d6, type: 2}
+    moves: URDRDDLLLLURRDDRUULLLURRDDRULLLURRDULLDRURURRDDLUULLDRRRDLUULLDRURURRRUULULDRRRDLUULULDRRRDLUURDDLLRRUULULDRURURRRUUUR
+    minMoves: 118
+    expandedStates: 910
+  - stage: {fileID: 11400000, guid: 331f11edccca14143aa0e0f51fce10fd, type: 2}
+    moves: UUUURRDULRRURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULURDRDDLLUULLULLDDRRURULURDRDDLLUULURDRDDLLUULURDRDDLLUULLULLDDDDRD
+    minMoves: 187
+    expandedStates: 2031
+  - stage: {fileID: 11400000, guid: bee6f47bf7abb493895a2b1fc6858828, type: 2}
+    moves: UUURURRRDRDLDDLUURRDLDLDRUURUURULULRRDLUDRULDRDLDDLUUURURRRDRDLDDRDLLDLULLUURRDLDLDRUURRDRURRULUURULULRRDLUDRULDRDLDDRDLLDLULLUUURURRRDRDLDLDLUURRDLDLDRUURUURULULRRDLUDRULDRDLDDRDRURRULLDLDLULLUUURURRRDRDLDDRDLLLDLD
+    minMoves: 215
+    expandedStates: 2339
+  - stage: {fileID: 11400000, guid: 01538effc0727461982fbbb0008dd5c8, type: 2}
+    moves: URDRDRLUULLDRRRURDLDRUUDDLLURDRDRRDLUDRURDLDRUUDDLLUURRDRDLDRRDLUDRURDLDRUUDDLLURDRDRRDLUDRURDLDRUUDDLLUURRDRDLDRRDLUDRURDLDRUUDDLLURDRDRRDLUDRURDLDRUUDDLLUURRDRDLDRRDLUDRURDLDRUUDDLLURDRDRRDLUUDDLLUURDRDRRUR
+    minMoves: 208
+    expandedStates: 710
+  - stage: {fileID: 11400000, guid: 759c8e444ee7c41f9909a7d4e6bb6ed2, type: 2}
+    moves: URLURRDLLUUUURRRDRURULDDLURDDRULDLURUULURDDDLDRURDLUURULDDDRULDLURUURDLULURDDRURULDDLURDDRULDLURUULURDDDLDRURDLUURLLLLLDDDDRRDRURDLURULDDRULDLULLDRLURRDLLUUUURRRRRULDDLURDDRULDLURUULURDDDLDRURDLUURULDDDRULDLURUURDLULURDDRURULDDLURDDRULDLUDRURDLUULDRUURDLDLULLLDDDDRRDRURDRRLLLURRRDLLLURULDDRRRUR
+    minMoves: 295
+    expandedStates: 6179

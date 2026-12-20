@@ -1,278 +1,93 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class InputManager : MonoBehaviour
 {
-    public static Direction direction = Direction.None;
-    private const float twoFingerTapMaxDuration = 0.4f;
-    private const float twoFingerTapMaxMovement = 40f;
-    private const float swipeSuppressionAfterUndo = 0.2f;
-    private const float keyboardUndoRepeatDelay = 0.35f;
-    private const float keyboardRepeatInterval = 0.18f;
-
-    private bool isTrackingTwoFingerTap;
-    private bool hasSecondTouch;
-    private float twoFingerTapStartTime;
-    private float swipeSuppressionUntil;
-    private float keyboardMoveNextRepeatTime;
-    private float keyboardUndoNextRepeatTime;
-    private Direction keyboardHeldDirection = Direction.None;
-    private Vector2 firstTouchStartPosition;
-    private Vector2 secondTouchStartPosition;
-    
-    public static Direction GetDirection()
+    private readonly KeyRepeat moveRepeat = new KeyRepeat(GameConfig.MoveRepeatDelay, GameConfig.MoveRepeatInterval);
+    private readonly KeyRepeat undoRepeat = new KeyRepeat(GameConfig.UndoRepeatDelay, GameConfig.UndoRepeatInterval);
+    private Direction lastPressed = Direction.None;
+    private static readonly (Direction direction, KeyCode key, KeyCode arrow)[] moveKeys =
     {
-        return direction;
-    }
+        (Direction.U, KeyCode.W, KeyCode.UpArrow),
+        (Direction.L, KeyCode.A, KeyCode.LeftArrow),
+        (Direction.D, KeyCode.S, KeyCode.DownArrow),
+        (Direction.R, KeyCode.D, KeyCode.RightArrow)
+    };
 
-    // Update is called once per frame
-    async void Update()
+    private void Update()
     {
-# if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WEBGL
-        direction = GetKeyboardDirection();
-#endif
-        if (IsUndo())
-        {
-            swipeSuppressionUntil = Time.time + swipeSuppressionAfterUndo;
-            await MazeController.mazeController.Undo();
-            return;
-        }
+        MazeController maze = MazeController.mazeController;
+        if (maze == null) return;
 
-    # if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
-        if (direction == Direction.None)
-        {
-            direction = GetSwipeDirection();
-        }
-    #endif
-        if (direction != Direction.None)
-        {
-            await MazeController.mazeController.TryMove(direction);
-            direction = Direction.None;
-            return;
-        }
-        if (IsRestart())
-        {
-            await MazeController.mazeController.Restart();
-            return;
-        }
-        if (IsExit())
-        {
-            await MazeController.mazeController.Exit();
-            return;
-        }
-        if (IsNextStage())
-        {
-            await MazeController.mazeController.NextStage();
-            return;
-        }
-    }
-
-    private bool IsUndo()
-    {
-        if (Input.GetKeyDown(KeyCode.Z))
-        {
-            keyboardUndoNextRepeatTime = Time.time + keyboardUndoRepeatDelay;
-            return true;
-        }
-
-        if (Input.GetKey(KeyCode.Z) && Time.time >= keyboardUndoNextRepeatTime)
-        {
-            keyboardUndoNextRepeatTime = Time.time + keyboardRepeatInterval;
-            return true;
-        }
-
-        if (IsTwoFingerTapUndo())
-        {
-            return true;
-        }
-
-        return false;
-    }
-
-    private bool IsRestart()
-    {
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            return true;
-        }
-        return false;
-    }
-
-    private bool IsExit()
-    {
+        if (Input.GetKeyDown(KeyCode.M)) SoundManager.Instance.ToggleMute();
+        if (Input.GetKeyDown(KeyCode.Tab)) maze.Menu.Toggle();
+        // 盤面を切り替える操作・巻き戻す操作を移動より先に処理する。
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            return true;
+            maze.Exit();
+            return;
         }
-        return false;
-    }
-
-    private bool IsNextStage()
-    {
-        if (MazeController.mazeController.IsGoal && ( Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space) ))
+        if (maze.CanGoNext && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space)))
         {
-            return true;
+            maze.NextStage();
+            return;
         }
-        return false;
-    }
-
-    // キーボード入力から移動方向を取得
-    private Direction GetKeyboardDirection()
-    {
-        Direction heldDirection = GetHeldKeyboardDirection();
-
-        if (heldDirection != Direction.None)
+        if (Input.GetKeyDown(KeyCode.R))
         {
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)
-                || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow)
-                || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow)
-                || Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
-            {
-                keyboardMoveNextRepeatTime = Time.time;
-                return heldDirection;
-            }
-
-            if (Time.time >= keyboardMoveNextRepeatTime)
-            {
-                keyboardMoveNextRepeatTime = Time.time + keyboardRepeatInterval;
-                return heldDirection;
-            }
-
-            return Direction.None;
+            maze.Restart();
+            return;
         }
-
-        keyboardMoveNextRepeatTime = Time.time + keyboardRepeatInterval;
-        return Direction.None;
-    }
-
-    private Direction GetHeldKeyboardDirection()
-    {
-        if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
+        bool undoPressed = Input.GetKeyDown(KeyCode.Z);
+        if (undoRepeat.Tick(undoPressed, Input.GetKey(KeyCode.Z), Time.time, true))
         {
-            return Direction.U;
+            // 光らせるのは押した瞬間だけ。長押しのくり返しでは光らせない
+            maze.Undo(undoPressed);
+            return;
         }
-        else if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
+        if (Input.GetKeyDown(KeyCode.H))
         {
-            return Direction.L;
-        }
-        else if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow))
-        {
-            return Direction.D;
-        }
-        else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
-        {
-            return Direction.R;
-        }
-        
-        return Direction.None;
-    }
-
-    private bool IsTwoFingerTapUndo()
-    {
-#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
-        if (Input.touchCount == 0)
-        {
-            bool isUndo = isTrackingTwoFingerTap && hasSecondTouch && Time.time - twoFingerTapStartTime <= twoFingerTapMaxDuration;
-            isTrackingTwoFingerTap = false;
-            hasSecondTouch = false;
-
-            return isUndo;
+            maze.Hint.ToggleHint();
+            return;
         }
 
-        if (!isTrackingTwoFingerTap)
-        {
-            if (Input.touchCount == 1)
-            {
-                Touch touch = Input.GetTouch(0);
-                if (touch.phase == TouchPhase.Began)
-                {
-                    isTrackingTwoFingerTap = true;
-                    hasSecondTouch = false;
-                    twoFingerTapStartTime = Time.time;
-                    firstTouchStartPosition = touch.position;
-                    secondTouchStartPosition = touch.position;
-                }
-
-                return false;
-            }
-
-            if (Input.touchCount == 2)
-            {
-                Touch firstTouch = Input.GetTouch(0);
-                Touch secondTouch = Input.GetTouch(1);
-
-                if (firstTouch.phase == TouchPhase.Began || secondTouch.phase == TouchPhase.Began)
-                {
-                    isTrackingTwoFingerTap = true;
-                    hasSecondTouch = true;
-                    twoFingerTapStartTime = Time.time;
-                    firstTouchStartPosition = firstTouch.position;
-                    secondTouchStartPosition = secondTouch.position;
-                }
-            }
-
-            return false;
-        }
-
-        if (Time.time - twoFingerTapStartTime > twoFingerTapMaxDuration)
-        {
-            isTrackingTwoFingerTap = false;
-            hasSecondTouch = false;
-            return false;
-        }
-
-        if (Input.touchCount > 2)
-        {
-            isTrackingTwoFingerTap = false;
-            hasSecondTouch = false;
-            return false;
-        }
-
-        if (Input.touchCount == 1)
-        {
-            Touch singleTouch = Input.GetTouch(0);
-            float singleTouchMovement = Vector2.Distance(firstTouchStartPosition, singleTouch.position);
-
-            if (singleTouchMovement > twoFingerTapMaxMovement)
-            {
-                isTrackingTwoFingerTap = false;
-                hasSecondTouch = false;
-            }
-
-            return false;
-        }
-
-        Touch currentFirstTouch = Input.GetTouch(0);
-        Touch currentSecondTouch = Input.GetTouch(1);
-
-        hasSecondTouch = true;
-
-        float firstTouchMovement = Vector2.Distance(firstTouchStartPosition, currentFirstTouch.position);
-        float secondTouchMovement = Vector2.Distance(secondTouchStartPosition, currentSecondTouch.position);
-
-        if (firstTouchMovement > twoFingerTapMaxMovement || secondTouchMovement > twoFingerTapMaxMovement)
-        {
-            isTrackingTwoFingerTap = false;
-            hasSecondTouch = false;
-            return false;
-        }
-
-        bool isTouchEnded = currentFirstTouch.phase == TouchPhase.Ended || currentFirstTouch.phase == TouchPhase.Canceled
-            || currentSecondTouch.phase == TouchPhase.Ended || currentSecondTouch.phase == TouchPhase.Canceled;
-
-        if (isTouchEnded)
-        {
-            bool isUndo = hasSecondTouch && Time.time - twoFingerTapStartTime <= twoFingerTapMaxDuration;
-            isTrackingTwoFingerTap = false;
-            hasSecondTouch = false;
-            return isUndo;
-        }
+        Direction dir = Direction.None;
+#if UNITY_EDITOR || UNITY_STANDALONE || UNITY_WEBGL
+        dir = ReadKeyboardMove(maze.Gameplay.IsMoving);
 #endif
-
-        return false;
+#if UNITY_ANDROID || UNITY_IOS || UNITY_WEBGL
+        if (dir == Direction.None) dir = GetSwipeDirection();
+#endif
+        if (dir != Direction.None) maze.Move(dir);
     }
 
+    private Direction ReadKeyboardMove(bool moving)
+    {
+        Direction pressed = Direction.None;
+        Direction held = Direction.None;
+        foreach (var entry in moveKeys)
+        {
+            if (Input.GetKeyDown(entry.key) || Input.GetKeyDown(entry.arrow))
+            {
+                pressed = entry.direction;
+                lastPressed = pressed;
+                break;
+            }
+        }
+        foreach (var entry in moveKeys)
+        {
+            if (!Input.GetKey(entry.key) && !Input.GetKey(entry.arrow)) continue;
+            if (held == Direction.None) held = entry.direction;
+            if (entry.direction == lastPressed)
+            {
+                held = lastPressed;
+                break;
+            }
+        }
+        // 押した瞬間だけ先行入力に渡し、長押しは停止中だけくり返す。
+        bool fire = moveRepeat.Tick(pressed != Direction.None, held != Direction.None, Time.time, canRepeat: !moving);
+        return fire ? (pressed != Direction.None ? pressed : held) : Direction.None;
+    }
+
+    private bool swipeValid;
 
     private Vector2 startTouchPosition; // スワイプ開始時の位置
     private Vector2 currentTouchPosition;   // スワイプ終了時の位置
@@ -286,13 +101,9 @@ public class InputManager : MonoBehaviour
     {
         Direction swipeDirection = Direction.None;
 
-        if (Time.time < swipeSuppressionUntil)
-        {
-            return swipeDirection;
-        }
-
         if (Input.touchCount != 1)
         {
+            swipeValid = false;
             return swipeDirection;
         }
 
@@ -302,12 +113,17 @@ public class InputManager : MonoBehaviour
 
             switch (touch.phase)
             {
+                case TouchPhase.Canceled:
+                    swipeValid = false;
+                    break;
                 case TouchPhase.Began:
+                    swipeValid = true;
                     // タッチ開始
                     startTouchPosition = touch.position;
                     break;
 
                 case TouchPhase.Moved:
+                    if (!swipeValid) break;
                     // タッチ移動中にスワイプを認識
                     currentTouchPosition = touch.position;
                     swipeDelta = currentTouchPosition - startTouchPosition;
@@ -321,6 +137,8 @@ public class InputManager : MonoBehaviour
                     break;
 
                 case TouchPhase.Ended:
+                    if (!swipeValid) break;
+                    swipeValid = false;
                     // タッチ終了時にスワイプを認識
                     currentTouchPosition = touch.position;
                     swipeDelta = currentTouchPosition - startTouchPosition;

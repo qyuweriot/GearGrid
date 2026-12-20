@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -10,15 +12,23 @@ public class GameplayController
 
     private StateOriginator state;
     private StateCaretaker history;
-    private readonly MazeLogicManager logicManager;
     private readonly MoveExecutor moveExecutor;
 
-    private bool isMove = false;
-    private bool isUndo = false;
+    // 動いている間の入力を押した順に覚える（GameConfig.InputBufferSize まで）
+    private readonly Queue<Direction> queue = new Queue<Direction>();
+    private int generation;
+    private bool running;
     public bool IsGoal { get; private set; } = false;
+
+    public event Action StateChanged;
+    public event Action MoveStarted;
+    public event Action VisualsCancelled;
+    public StateOriginator CurrentState => state;
+    public bool IsMoving => running || moveController.IsAnimating();
 
     private int chapterIndex;
     private int stageIndex;
+    private int stageCount;
 
     public GameplayController(MoveController moveController, ClearMenuController clearMenuController,
                                PlayerController playerController, KaitenController kaitenController)
@@ -27,15 +37,15 @@ public class GameplayController
         this.clearMenuController = clearMenuController;
         this.playerController = playerController;
         this.kaitenController = kaitenController;
-        logicManager = new MazeLogicManager();
         moveExecutor = new MoveExecutor();
     }
 
-    public void Init(int chapterIndex, int stageIndex)
+    public void Init(int chapterIndex, int stageIndex, int stageCount)
     {
+        Cancel();
         this.chapterIndex = chapterIndex;
         this.stageIndex = stageIndex;
-        isMove = false;
+        this.stageCount = stageCount;
         IsGoal = false;
 
         state = new StateOriginator(StageManager.GetStart()[1], StageManager.GetStart()[0], StageManager.GetKaitenWalls());
@@ -44,83 +54,154 @@ public class GameplayController
 
         playerController.Init(state);
         kaitenController.Init(state);
+        StateChanged?.Invoke();
     }
 
-    public async Task TryMove(Direction dir)
+    public void Move(Direction dir)
     {
-        if (isMove || isUndo) return;
-        if (IsGoal) return;
-        if (moveController.IsAnimating()) return;
-        if (dir == Direction.None) return;
-
-        isMove = true;
-
-        bool movedAtLeastOnce = false;
-
-        while (true)
+        if (dir == Direction.None || IsGoal || history == null) return;
+        if (running)
         {
-            if (!logicManager.CanMove(state, dir))
-            {
-                await moveController.AnimateRebound(moveExecutor.ComputeRebound(state, dir));
-                break;
-            }
-
-            await moveController.Animate(moveExecutor.Execute(state, dir));
-            movedAtLeastOnce = true;
-
-            if (!StageManager.IsIce(state.py, state.px)) break;
+            if (queue.Count < GameConfig.InputBufferSize) queue.Enqueue(dir);
+            return;
         }
-
-        if (movedAtLeastOnce)
-        {
-            state.IncrementTurn();
-            history.Push(state.SaveState());
-            Debug.Log("Turn: " + state.turn);
-
-            if (StageManager.IsGoal(state.py, state.px))
-            {
-                IsGoal = true;
-                Debug.Log("Goal!");
-                SaveData.AddClear(chapterIndex, stageIndex);
-                clearMenuController.SetActiveClearMenu(chapterIndex, stageIndex);
-            }
-        }
-
-        isMove = false;
+        _ = RunMoves(dir);
     }
 
-    public Task Undo()
+    private async Task RunMoves(Direction dir)
     {
-        if (isMove || isUndo) return Task.CompletedTask;
-        if (history == null || history.Count <= 1) return Task.CompletedTask;
+        running = true;
+        int gen = generation;
+        try
+        {
+            while (true)
+            {
+                MoveStarted?.Invoke();
+                // 論理を進め、その手を見た目の再生より先に確定する。
+                MoveSimulation sim = moveExecutor.Simulate(state, dir);
+                if (sim.Moved)
+                {
+                    state.IncrementTurn();
+                    history.Push(state.SaveState());
+                    if (StageManager.IsGoal(state.py, state.px))
+                    {
+                        IsGoal = true;
+                        queue.Clear();
+                        int clearedBefore = SaveData.ClearedCount(chapterIndex, stageCount);
+                        SaveData.AddClear(chapterIndex, stageIndex);
+                        if (clearedBefore < stageCount && SaveData.ClearedCount(chapterIndex, stageCount) == stageCount &&
+                            GameSession.Instance != null)
+                            GameSession.Instance.completedChapter = chapterIndex;
+                    }
+                    StateChanged?.Invoke();
+                }
 
-        isUndo = true;
+                await Play(sim, gen);
+                if (gen != generation) return;
+                if (IsGoal)
+                {
+                    SoundManager.Instance.Play(GameSound.Goal);
+                    playerController.Celebrate(kaitenController.WallColor);
+                    clearMenuController.SetActiveClearMenu(chapterIndex, stageIndex);
+                    break;
+                }
+                if (queue.Count == 0) break;
+                dir = queue.Dequeue();
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogException(e);
+        }
+        finally
+        {
+            if (gen == generation) running = false;
+        }
+    }
 
+    private async Task Play(MoveSimulation sim, int gen)
+    {
+        bool slidePlayed = false;
+        foreach (MoveResult step in sim.Steps)
+        {
+            bool enteringIce = StageManager.IsIce(step.toY, step.toX);
+            if ((step.fromIce || enteringIce) && !slidePlayed)
+            {
+                SoundManager.Instance.Play(GameSound.Slide);
+                slidePlayed = true;
+            }
+            if (step.rotations.Count > 0)
+                SoundManager.Instance.Play(GameSound.Rotate, step.rotations.Count > 1);
+            else if (!slidePlayed) SoundManager.Instance.Play(GameSound.Move);
+            await moveController.Animate(step, step == sim.Steps[0]);
+            if (gen != generation) return;
+        }
+        if (sim.Rebound != null)
+        {
+            SoundManager.Instance.Play(GameSound.Blocked);
+            await moveController.AnimateRebound(sim.Rebound);
+        }
+    }
+
+    // 古い await の続きが、次の面の状態を触らないように世代を変える。
+    public void Cancel()
+    {
+        generation++;
+        queue.Clear();
+        running = false;
+        if (moveController != null) moveController.Cancel();
+        if (playerController != null) playerController.Cleanup();
+        if (kaitenController != null) kaitenController.CancelFeedback();
+        VisualsCancelled?.Invoke();
+    }
+
+    // flash: 戻った物を光らせるか。長押しで続けて戻るときは光らせない（点滅に見えるため）。
+    public void Undo(bool flash = true)
+    {
+        if (history == null || (!running && history.Count <= 1)) return;
+        StateMemento before = state.SaveState();
+        Cancel();
+        SoundManager.Instance.Play(GameSound.Undo);
         IsGoal = false;
         clearMenuController.SetActive(false);
 
-        history.Pop();
+        // 再生中でもその手は確定済みなので、履歴を一つ戻す。
+        if (history.Count > 1) history.Pop();
         state.RestoreState(history.Peek());
-
         playerController.Init(state);
         kaitenController.Init(state);
+        if (flash)
+        {
+            if (before.px != state.px || before.py != state.py) playerController.FlashUndo();
+            kaitenController.FlashUndo(before, state);
+        }
         Debug.Log("Turn: " + state.turn);
-
-        isUndo = false;
-        return Task.CompletedTask;
+        StateChanged?.Invoke();
     }
 
-    public Task Restart()
+    public void Restart()
     {
-        if (isMove || isUndo) return Task.CompletedTask;
+        if (history == null) return;
+        bool wasGoal = IsGoal;
+        Cancel();
+        SoundManager.Instance.Play(GameSound.Restart);
         IsGoal = false;
         clearMenuController.SetActive(false);
 
-        history.GetFirstAndReset();
+        StateMemento first = history.PeekFirst();
+        if (wasGoal)
+            history.ResetToFirst();
+        else if (!StateMemento.SameBoard(history.Peek(), first))
+        {
+            state.RestoreState(first);
+            history.Push(state.SaveState());
+        }
         state.RestoreState(history.Peek());
 
         playerController.Init(state);
         kaitenController.Init(state);
-        return Task.CompletedTask;
+        kaitenController.PlayIntro(GameConfig.RestartIntroDuration);
+        playerController.PlayIntro(GameConfig.RestartIntroDuration);
+        StateChanged?.Invoke();
     }
 }

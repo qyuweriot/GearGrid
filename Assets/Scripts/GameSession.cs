@@ -6,6 +6,7 @@ public class GameSession : MonoBehaviour
 
     public int chapterIndex = 0;
     public int stageIndex = 0;
+    public int completedChapter = -1;
 
     private void Awake()
     {

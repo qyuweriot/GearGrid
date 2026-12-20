@@ -9,6 +9,19 @@ public class StateMemento
     public readonly int py;
     public readonly List<int[]> kaitenWalls;
 
+    public static bool SameBoard(StateMemento a, StateMemento b)
+    {
+        if (a == null || b == null) return a == b;
+        if (a.px != b.px || a.py != b.py || a.kaitenWalls.Count != b.kaitenWalls.Count) return false;
+        for (int i = 0; i < a.kaitenWalls.Count; i++)
+        {
+            if (a.kaitenWalls[i].Length != b.kaitenWalls[i].Length) return false;
+            for (int j = 0; j < a.kaitenWalls[i].Length; j++)
+                if (a.kaitenWalls[i][j] != b.kaitenWalls[i][j]) return false;
+        }
+        return true;
+    }
+
     public StateMemento(int turn, int px, int py, List<int[]> kaitenWalls)
     {
         this.turn = turn;
@@ -85,14 +98,19 @@ public class StateCaretaker
         return history.Peek();
     }
 
-    // restart用
-    public StateMemento GetFirstAndReset()
+    // 最初の盤を読む
+    public StateMemento PeekFirst()
     {
         if (history.Count == 0) return null;
-        var first = history.ToArray()[history.Count - 1];
+        return history.ToArray()[history.Count - 1];
+    }
+
+    public void ResetToFirst()
+    {
+        var first = PeekFirst();
+        if (first == null) return;
         history.Clear();
         // 最初の状態をスタックに戻す
         history.Push(first);
-        return first;
     }
 }
